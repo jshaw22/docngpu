@@ -284,7 +284,11 @@ with overview_tab:
     c2.metric("Total GPU+region combos available", total_combos)
 
     # Glanceable bar: regions available now, per GPU.
-    st.subheader("Available right now")
+    latest_local = latest_ts.tz_convert("America/Los_Angeles")
+    as_of = latest_local.strftime("%I:%M %p").lstrip("0") + " PT"
+    if latest_local.date() != pd.Timestamp.now(tz="America/Los_Angeles").date():
+        as_of = latest_local.strftime("%b %-d, ") + as_of
+    st.subheader(f"Available right now (as of {as_of})")
     fig_now = px.bar(
         snap, x="regions_now", y="gpu_label", orientation="h",
         text="available_in",
